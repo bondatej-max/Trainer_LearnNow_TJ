@@ -1,0 +1,706 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceNow Discovery Masterclass | Demo Session</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{
+    --primary:#0B5FFF;
+    --secondary:#13C4A3;
+    --dark:#132238;
+    --light:#F5F7FA;
+    --white:#FFFFFF;
+    --text:#4A5568;
+    --warning:#F59E0B;
+    --shadow:0 15px 40px rgba(0,0,0,0.08);
+    --radius:20px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--light);
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* Navigation */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+    box-shadow:0 2px 20px rgba(0,0,0,.08);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 25px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.btn{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-block;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Hero */
+
+.hero{
+    background:linear-gradient(135deg,#0B5FFF,#13C4A3);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 20px 80px;
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:58px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:35px;
+    opacity:.95;
+}
+
+.badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:30px;
+}
+
+.badge{
+    background:rgba(255,255,255,.15);
+    padding:12px 20px;
+    border-radius:30px;
+    backdrop-filter:blur(5px);
+}
+
+.hero-card{
+    background:white;
+    color:var(--dark);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.hero-card h3{
+    margin-bottom:20px;
+}
+
+.hero-card li{
+    margin-bottom:12px;
+}
+
+/* General */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:42px;
+    color:var(--dark);
+}
+
+.section-subtitle{
+    text-align:center;
+    max-width:800px;
+    margin:0 auto 60px;
+    font-size:20px;
+}
+
+/* Cards */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:var(--dark);
+}
+
+/* Discovery Flow */
+
+.flow{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    margin-top:60px;
+}
+
+.step{
+    background:white;
+    width:200px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.step-number{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto auto 20px;
+    font-weight:bold;
+}
+
+.arrow{
+    font-size:40px;
+    color:var(--secondary);
+    align-self:center;
+}
+
+/* Trainer */
+
+.trainer{
+    background:white;
+    border-radius:30px;
+    box-shadow:var(--shadow);
+    padding:50px;
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.avatar{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:80px;
+    margin:auto;
+}
+
+/* Testimonials */
+
+.testimonial{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.stars{
+    color:#FFD700;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* FAQ */
+
+.faq-item{
+    background:white;
+    border-radius:20px;
+    margin-bottom:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.faq-question{
+    padding:25px;
+    cursor:pointer;
+    font-weight:600;
+    color:var(--dark);
+}
+
+.faq-answer{
+    padding:0 25px 25px;
+    display:none;
+}
+
+.faq-item.active .faq-answer{
+    display:block;
+}
+
+/* CTA */
+
+.cta{
+    background:linear-gradient(135deg,var(--dark),var(--primary));
+    color:white;
+    border-radius:30px;
+    text-align:center;
+    padding:80px 40px;
+}
+
+.cta h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+footer{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero-content,
+.trainer{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.nav-links{
+    display:none;
+}
+
+.arrow{
+    display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="nav-container">
+
+<div class="logo">ServiceNow Discovery</div>
+
+<ul class="nav-links">
+<li><a href="#why">Why Discovery?</a></li>
+<li><a href="#components">Components</a></li>
+<li><a href="#flow">Process</a></li>
+<li><a href="#trainer">Trainer</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+
+<a href="#" class="btn">Join Training</a>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div>
+
+<h1>Master ServiceNow Discovery Like a Pro</h1>
+
+<p>
+Learn how enterprises automatically discover infrastructure,
+build an accurate CMDB, and manage IT services efficiently.
+</p>
+
+<a href="#" class="btn">Attend Free Demo Session</a>
+
+<div class="badges">
+<div class="badge">✓ Beginner Friendly</div>
+<div class="badge">✓ Real-world Labs</div>
+<div class="badge">✓ ITOM Focused</div>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<h3>What You'll Learn</h3>
+
+<ul>
+<li>✔ Understanding Discovery Fundamentals</li>
+<li>✔ MID Server Architecture</li>
+<li>✔ Credentials & Access Management</li>
+<li>✔ Probes, Sensors & Patterns</li>
+<li>✔ Discovery Scheduling</li>
+<li>✔ Troubleshooting Techniques</li>
+<li>✔ CMDB Relationship Mapping</li>
+<li>✔ Real Enterprise Use Cases</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="why" class="container">
+
+<h2 class="section-title">Why ServiceNow Discovery?</h2>
+
+<p class="section-subtitle">
+Organizations struggle with outdated spreadsheets and inaccurate CMDB data.
+Discovery automates infrastructure identification and relationship mapping.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>Eliminate Manual Work</h3>
+<p>Replace error-prone spreadsheets with automated discovery.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Faster Incident Resolution</h3>
+<p>Identify impacted services quickly using accurate relationships.</p>
+</div>
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Improve CMDB Accuracy</h3>
+<p>Maintain a trusted source of truth for all infrastructure.</p>
+</div>
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>Better Change Decisions</h3>
+<p>Understand business impact before implementing changes.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="components" class="container">
+
+<h2 class="section-title">Discovery Components Simplified</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🌉</div>
+<h3>MID Server</h3>
+<p><strong>Think of it as a bridge.</strong> It securely connects ServiceNow with your data center.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔐</div>
+<h3>Credentials</h3>
+<p>Used to securely access servers, network devices, and applications.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧩</div>
+<h3>Patterns</h3>
+<p>Recipes that instruct Discovery how to identify applications.</p>
+</div>
+
+<div class="card">
+<div class="icon">🗄️</div>
+<h3>CMDB</h3>
+<p>The single source of truth for all Configuration Items.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="flow" class="container">
+
+<h2 class="section-title">How Discovery Works</h2>
+
+<div class="flow">
+
+<div class="step">
+<div class="step-number">1</div>
+<h3>IP Range</h3>
+<p>Select infrastructure to scan.</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<h3>MID Server</h3>
+<p>Initiates secure discovery.</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<h3>Identification</h3>
+<p>Detect devices and operating systems.</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="step">
+<div class="step-number">4</div>
+<h3>Patterns</h3>
+<p>Discover applications and services.</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="step">
+<div class="step-number">5</div>
+<h3>CMDB Update</h3>
+<p>Create CIs and relationships.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="trainer" class="container">
+
+<h2 class="section-title">Meet Your Trainer</h2>
+
+<div class="trainer">
+
+<div class="avatar">TJ</div>
+
+<div>
+
+<h2>Tejeswara Rao (TJ)</h2>
+
+<p>
+ServiceNow ITOM & CMDB Specialist with 12+ years of experience in
+Infrastructure Monitoring, CMDB, CSDM, Discovery, and IT Operations.
+</p>
+
+<br>
+
+<p>
+This training focuses on simplifying complex concepts using
+real-world examples and practical demonstrations so that students
+can confidently implement Discovery in enterprise environments.
+</p>
+
+<br>
+
+<h3>What Makes This Training Different?</h3>
+
+<ul>
+<li>✓ Concepts explained in simple language</li>
+<li>✓ Real-world implementation scenarios</li>
+<li>✓ Hands-on troubleshooting techniques</li>
+<li>✓ Interview preparation guidance</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2 class="section-title">Student Feedback</h2>
+
+<div class="grid">
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Discovery concepts finally made sense. The MID Server explanation was brilliant."</p>
+<br>
+<strong>- ServiceNow Administrator</strong>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Excellent practical examples. I gained confidence to work on ITOM projects."</p>
+<br>
+<strong>- CMDB Analyst</strong>
+</div>
+
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p>"Complex topics explained in a very simple and engaging way."</p>
+<br>
+<strong>- IT Support Engineer</strong>
+</div>
+
+</div>
+
+</section>
+
+<section id="faq" class="container">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<div class="faq-question">Do I need ServiceNow experience?</div>
+<div class="faq-answer">
+No. This training starts from the fundamentals and gradually moves to advanced concepts.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Will there be hands-on exercises?</div>
+<div class="faq-answer">
+Yes. The course includes demonstrations and practical Discovery scenarios.
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">Is this useful for interviews?</div>
+<div class="faq-answer">
+Absolutely. Real-world scenarios and troubleshooting discussions are covered extensively.
+</div>
+</div>
+
+</section>
+
+<section class="container">
+
+<div class="cta">
+
+<h2>Ready to Become a ServiceNow Discovery Expert?</h2>
+
+<p>
+Join this training to gain practical skills, improve your career opportunities,
+and confidently implement Discovery in enterprise environments.
+</p>
+
+<br><br>
+
+<a href="#" class="btn">Register for Free Demo Session</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>ServiceNow Discovery Training</h3>
+
+<p>Learn • Practice • Implement • Grow</p>
+
+<br>
+
+<p>Trainer: Tejeswara Rao (TJ)</p>
+
+</footer>
+
+<script>
+
+document.querySelectorAll('.faq-question').forEach(question => {
+
+question.addEventListener('click', () => {
+
+const item = question.parentElement;
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
